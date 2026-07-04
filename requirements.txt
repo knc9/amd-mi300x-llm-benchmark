@@ -1,0 +1,11 @@
+vllm>=0.6.0
+torch>=2.4.0
+transformers>=4.44.0
+accelerate>=0.33.0
+auto-gptq>=0.7.0
+autoawq>=0.2.6
+bitsandbytes>=0.43.0
+pyyaml>=6.0
+matplotlib>=3.9.0
+pandas>=2.2.0
+rocm-smi>=6.0
