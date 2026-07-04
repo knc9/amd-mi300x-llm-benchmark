@@ -1,0 +1,70 @@
+# Model configurations for AMD MI300X LLM Benchmark
+# Format: model_name / huggingface_id / quantization
+
+models:
+  llama-3.1-8b:
+    hf_id: "meta-llama/Llama-3.1-8B-Instruct"
+    size: 8B
+    context: 131072
+    quantizations:
+      - fp16
+      - int8
+      - int4_gptq
+
+  llama-3.1-70b:
+    hf_id: "meta-llama/Llama-3.1-70B-Instruct"
+    size: 70B
+    context: 131072
+    quantizations:
+      - fp16
+      - int4_gptq
+      - int4_awq
+
+  qwen2.5-7b:
+    hf_id: "Qwen/Qwen2.5-7B-Instruct"
+    size: 7B
+    context: 32768
+    quantizations:
+      - fp16
+      - int8
+      - int4_gptq
+
+  qwen2.5-14b:
+    hf_id: "Qwen/Qwen2.5-14B-Instruct"
+    size: 14B
+    context: 32768
+    quantizations:
+      - fp16
+      - int4_gptq
+
+  mistral-7b:
+    hf_id: "mistralai/Mistral-7B-Instruct-v0.3"
+    size: 7B
+    context: 32768
+    quantizations:
+      - fp16
+      - int8
+
+  mixtral-8x7b:
+    hf_id: "mistralai/Mixtral-8x7B-Instruct-v0.1"
+    size: 46.7B
+    context: 32768
+    quantizations:
+      - fp16
+      - int4_gptq
+
+  deepseek-v2-lite:
+    hf_id: "deepseek-ai/DeepSeek-V2-Lite-Base"
+    size: 16B
+    context: 4096
+    quantizations:
+      - fp16
+      - int4_gptq
+
+# Benchmark parameters
+benchmark:
+  batch_sizes: [1, 2, 4, 8, 16, 32, 64]
+  input_tokens: [128, 512, 1024, 2048]
+  output_tokens: [128, 256, 512]
+  warmup_runs: 3
+  benchmark_runs: 10
